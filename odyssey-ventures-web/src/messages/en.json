@@ -476,33 +476,13 @@
     },
     "request": {
       "title": "Request a 1:1 meeting with {name}",
-      "description": "Tell us what you need and when suits you. Our team arranges a time with the advisor and confirms it by email. Sending a request costs nothing.",
+      "description": "Tell us what you need, give at least three times in your preferred week and pay. We confirm the time with the advisor by email.",
       "steps": [
-        "Request",
-        "Time arranged and confirmed",
-        "Payment",
+        "Request and times",
+        "Pay in advance",
+        "Time confirmed",
         "1:1 meeting"
       ]
-    },
-    "payment": {
-      "title": "Meeting payment",
-      "description": "Once your meeting time is confirmed, pay the rate that applies to you. The payment link is also in the confirmation email.",
-      "tiers": {
-        "guest": {
-          "name": "Non-member",
-          "note": "No membership needed"
-        },
-        "member": {
-          "name": "Basic member",
-          "note": "The meeting goes ahead once membership is confirmed"
-        }
-      },
-      "pay": "Pay now",
-      "priceTbd": "Rate shared when the time is confirmed",
-      "notReady": "Payment coming soon",
-      "notReadyNote": "Online payment is being set up. Send a meeting request and we will email you how to pay.",
-      "upperTier": "Higher-tier members only need to send the request form, without paying here. We will follow up according to your membership benefits.",
-      "external": "Payment opens on a secure external payment page in a new window."
     }
   },
   "consultingPage": {
@@ -776,58 +756,92 @@
       }
     ],
     "processTitle": "How it works",
-    "processDescription": "We review your request before any payment, so you never pay up front for advisory that doesn't fit.",
+    "processDescription": "You pay when you send the request, and we match the advisor to one of the times you gave.",
     "process": [
       {
         "title": "Request",
-        "text": "Tell us the area and what you need."
+        "text": "Tell us what you need and give at least three times in your preferred week."
       },
       {
-        "title": "Review",
-        "text": "Our team reviews it and asks follow-up questions if needed."
+        "title": "Pay in advance",
+        "text": "Sending the request opens the payment page. Pro members request at no charge."
       },
       {
         "title": "Match",
-        "text": "We connect you with the best-fit expert from our advisory board."
+        "text": "We connect you with the right advisor from our board."
       },
       {
-        "title": "Payment",
-        "text": "We share the match and the fee; your session is scheduled after payment."
+        "title": "Confirm the time",
+        "text": "We confirm one of your times with the advisor by email."
       },
       {
         "title": "1:1 session",
-        "text": "You work one-on-one with the expert."
+        "text": "Meet the advisor one-on-one."
       }
     ],
-    "pricingNote": "Fees and refund terms are shared individually after we review your request."
+    "pricingNote": "Rates are shown in the Rate section of the request form."
   },
   "advisoryRequest": {
     "title": "Request 1:1 advisory",
-    "description": "We review your request and email you the matched expert and the fee. Submitting a request costs nothing.",
+    "description": "Tell us what you need, give at least three times that work for you in your chosen week, and pay to complete the request. We confirm the time with the advisor by email.",
+    "company": "Company or organization",
     "name": "Name",
     "email": "Email",
-    "company": "Company",
     "stage": "Company stage",
     "stages": {
-      "idea": "Idea or pre-founding",
+      "idea": "Idea / pre-founding",
       "seed": "Seed",
-      "seriesA": "Pre-A or Series A",
-      "growth": "Series B or later",
-      "corporate": "Company or institution",
+      "seriesA": "Pre-A / Series A",
+      "growth": "Series B+",
+      "corporate": "Corporation / institution",
       "other": "Other"
     },
     "field": "Advisory area",
-    "unsure": "Not sure yet (decide after a call)",
-    "preferredExpert": "Preferred expert or company (optional)",
-    "request": "What do you need?",
-    "requestHint": "Your current situation, the problem to solve and the result you expect.",
-    "schedule": "Preferred timing (optional)",
+    "unsure": "Not sure (decide after a chat)",
+    "preferredExpert": "Preferred advisor or company (optional)",
+    "request": "What you need",
+    "requestHint": "Your situation, the problem to solve and the outcome you expect.",
+    "scheduleTitle": "Preferred times",
+    "scheduleHint": "Choose the week you want to meet and give at least three times that work for you that week. We match the advisor to one of them.",
+    "week": "Week",
+    "timezone": "Time zone",
+    "timezones": {
+      "PT": "U.S. Pacific Time (PT)",
+      "KST": "Korea Standard Time (KST)"
+    },
+    "slotDay": "Day",
+    "slotTime": "Time",
+    "addSlot": "Add a time",
+    "slotError": "Please choose at least three different times.",
+    "tierTitle": "Rate",
+    "tiers": {
+      "guest": {
+        "name": "Non-member",
+        "note": "No membership needed"
+      },
+      "member": {
+        "name": "Basic member",
+        "note": "Member rate; goes ahead once membership is confirmed"
+      },
+      "pro": {
+        "name": "Pro member",
+        "note": "Once a month at no charge; goes ahead once membership is confirmed",
+        "price": "No charge"
+      }
+    },
+    "priceTbd": "Rate shared by email",
+    "prepayNote": "1:1 advisory is paid in advance. Sending the request opens a Stripe payment page.",
+    "paidNotice": "Payment complete and your 1:1 advisory request is in. We will confirm one of your times with the advisor by email.",
+    "testNotice": "This is a test payment: nothing is charged. Use card 4242 4242 4242 4242, any future expiry date and any 3-digit CVC.",
     "status": {
       "submit": "Send request",
-      "sending": "Sending…",
-      "saved": "Request received. We'll review it and reply by email.",
-      "emailFallback": "Your email app opened. Press send there to complete your request.",
-      "error": "We couldn't send your request. Please try again shortly or email us at"
+      "payAndSubmit": "Pay and send request",
+      "payNote": "You will go to a Stripe payment page.",
+      "sending": "Processing…",
+      "redirecting": "Opening the payment page…",
+      "proSaved": "Your request is in. Once your Pro membership is confirmed we will email you the meeting time.",
+      "notReady": "Your request is in. Online payment is being set up, so we will email you how to pay.",
+      "error": "We could not send your request. Please try again shortly or email us:"
     },
     "subjectPrefix": "1:1 advisory request",
     "back": "Back to 1:1 Advisory"
@@ -1119,12 +1133,12 @@
       {
         "category": "advisory",
         "q": "How does 1:1 Advisory work?",
-        "a": "Send a request; our team reviews it and matches an expert from our advisory board. After we share the fee and you pay, we schedule your one-on-one session."
+        "a": "Send the request form with what you need and at least three times in your preferred week, and pay. Our team matches an advisor from our board and confirms one of your times by email."
       },
       {
         "category": "advisory",
         "q": "Am I charged when I submit a request?",
-        "a": "No. Requests are free. We share the fee after reviewing your request and matching an expert, and payment comes after that."
+        "a": "Yes. 1:1 Advisory is paid in advance: sending the request opens the payment page. Pro members can request once a month at no charge."
       },
       {
         "category": "advisory",
@@ -1149,7 +1163,7 @@
       {
         "category": "payment",
         "q": "How do I pay?",
-        "a": "After we review your request, we email you the amount and how to pay."
+        "a": "1:1 Advisory and paid sessions are paid by card on a Stripe page when you sign up. Memberships are billed monthly on the Membership page. For other services, we email you the amount and how to pay after reviewing your request."
       },
       {
         "category": "payment",

@@ -13,7 +13,7 @@
 | 문의 확인 (컨설팅, 액셀러레이터, 멤버십, 일반) | 운영 시트 `Inquiries` 탭 | 즉시 |
 | 화면 문구 수정 | `src/messages/ko.json`, `en.json` (개발자) | 배포 후 |
 | 1:1 미팅 자문단 추가·수정 | `src/data/advisor-profiles.ts` (개발자) | 배포 후 |
-| 1:1 미팅 결제 링크·요금 변경 | Vercel 환경 변수 (6장) | 다시 배포 후 |
+| 1:1 자문 결제 링크·요금 변경 | Vercel 환경 변수 (6장) | 다시 배포 후 |
 | 뉴스룸 글 쓰기·수정·삭제, 댓글 숨김·삭제 | 사이트 `소식 → 뉴스룸` (회사 이메일로 로그인) | 즉시 |
 | 고객센터 문의 답변, 상태 변경 | 사이트 `소식 → 고객센터` (회사 이메일로 로그인) | 즉시 |
 | 자주 하는 질문 수정 | `src/messages/ko.json`, `en.json`의 `faqPage` (개발자) | 배포 후 |
@@ -140,25 +140,29 @@
 - 직원이 답변을 달면 상태가 **답변 완료**로 바뀝니다. 작성자가 추가 질문을 달면 다시 **답변 대기**가 됩니다. 처리가 끝나면 **종료**로 바꿉니다.
 - 답변이 달렸다는 메일 알림은 아직 자동 발송되지 않습니다. 필요하면 작성자 이메일(문의 상세에 표시)로 직접 알려 주세요.
 
-## 6. 1:1 미팅 결제 버튼
+## 6. 1:1 자문 신청 (선결제)
 
-자문위원 페이지의 **미팅 신청** 탭에 비회원과 기본 등급 회원용 결제 버튼이 있습니다. 상위 등급 회원은 결제 없이 신청서만 보내도록 안내합니다.
-버튼은 외부 결제 페이지로 연결됩니다. 가장 간단한 방법은 **Stripe Payment Link**입니다.
+신청서(1:1 어드바이저리 → 신청, 또는 자문위원 페이지의 **미팅 신청** 탭)는 아래 순서로 동작합니다.
 
-1. Stripe 대시보드 → **Payment Links**에서 비회원용, 기본 회원용 링크를 하나씩 만듭니다 (상품명 예: "1:1 자문 미팅 (비회원)").
-2. Vercel 환경 변수에 넣고 다시 배포합니다.
+1. 신청자가 소속·이름·이메일, 자문 분야, 요청 사항, **희망 주와 그 주의 가능 시간 3개 이상**(최대 5개, PT 또는 KST), 요금 구분(비회원 / Basic 회원 / Pro 회원)을 입력합니다.
+2. 보내면 운영 시트 `AdvisoryRequests` 탭에 한 줄이 생기고, **답변 전체가 이메일로 kevinkim@odysseyventures.llc, juna.lee@odysseyventures.llc 두 사람에게만** 갑니다. 신청자에게는 확인 메일을 보내지 않습니다.
+3. 비회원·Basic 회원은 바로 Stripe 결제 페이지로 이동합니다(선결제). Pro 회원은 결제 없이 접수되며, 회원 확인 후 진행합니다.
+4. 결제가 끝나면 신청자는 사이트로 돌아와 "결제 완료" 안내를 봅니다. 운영팀은 가능 시간 중 하나로 전문가와 일정을 맞춰 회신합니다.
+
+**메일 받는 사람 설정 (Apps Script)**: `docs/apps-script/Code.gs`의 최신 코드를 운영 시트의 Apps Script에 붙여 넣고 **새 버전으로 배포**해야 적용됩니다. 받는 사람은 코드에 기본값으로 들어 있고, 바꾸려면 스크립트 속성 `ADVISORY_NOTIFY_EMAIL`(쉼표로 구분)을 넣습니다. 1:1 자문 메일은 `NOTIFY_EMAIL`로는 가지 않습니다.
+
+**결제 링크 (Vercel 환경 변수)**: 결제 링크가 없으면 신청은 접수되고 "결제 방법은 이메일로 안내" 문구가 나옵니다.
 
 | 변수 | 내용 | 예시 |
 | --- | --- | --- |
-| `ADVISORY_PAYMENT_URL_GUEST` | 비회원 결제 링크 | `https://buy.stripe.com/...` |
-| `ADVISORY_PAYMENT_URL_MEMBER` | 기본 등급 회원 결제 링크 | `https://buy.stripe.com/...` |
-| `ADVISORY_PRICE_GUEST` | 버튼에 보일 비회원 요금 (선택) | `$150 / 45분` |
-| `ADVISORY_PRICE_MEMBER` | 버튼에 보일 회원 요금 (선택) | `$100 / 45분` |
+| `ADVISORY_PAYMENT_URL_GUEST` | 비회원 Stripe Payment Link | `https://buy.stripe.com/...` |
+| `ADVISORY_PAYMENT_URL_MEMBER` | Basic 회원 Stripe Payment Link | `https://buy.stripe.com/...` |
+| `ADVISORY_PRICE_GUEST` | 신청서에 보일 비회원 요금 | `$150 / 45분` |
+| `ADVISORY_PRICE_MEMBER` | 신청서에 보일 Basic 회원 요금 | `$100 / 45분` |
 
-- 링크가 없으면 버튼은 "결제 준비 중"으로 보이고, 신청자에게 이메일로 결제 방법을 안내하라는 문구가 나옵니다.
-- Stripe 링크에는 자문위원 주소(예: `andrew-y-jin`)가 `client_reference_id`로 붙어서, Stripe 결제 내역에서 어느 자문위원 미팅인지 알 수 있습니다.
-- 지금은 회원 등급을 사이트에서 확인하지 않습니다. 회원용 결제가 들어오면 신청자가 회원인지 확인한 뒤 일정을 확정해 주세요.
-- 결제는 일정 확정 후 받는 것이 원칙입니다(사이트 안내 문구 기준). 확정 메일에도 같은 결제 링크를 넣어 주세요.
+- Payment Link의 결제 후 이동 주소는 `https://<사이트>/ko/advisory/request?checkout=success`로 설정합니다.
+- Stripe 결제 내역의 `client_reference_id`가 시트의 `requestId`와 같아서, 어느 신청의 결제인지 맞출 수 있습니다. 결제 확인 후 시트 `paid` 열에 표시해 주세요.
+- 회원 등급은 사이트가 자동으로 확인하지 않습니다. Basic·Pro로 신청한 사람은 멤버십 기록(Supabase `memberships`)으로 확인해 주세요.
 
 ## 7. 멤버십 (Free / Basic / Pro / Enterprise)
 

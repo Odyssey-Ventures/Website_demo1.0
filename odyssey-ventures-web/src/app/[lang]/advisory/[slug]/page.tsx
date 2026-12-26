@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { AdvisorAvatar } from "@/components/advisory/AdvisorAvatar";
 import { AdvisoryRequestForm } from "@/components/advisory/AdvisoryRequestForm";
 import { AdvisorTabs } from "@/components/advisory/AdvisorTabs";
-import { PaymentOptions } from "@/components/advisory/PaymentOptions";
 import { Container } from "@/components/ui/Container";
+import { getAdvisoryPaymentOptions } from "@/config/payments";
 import { advisorProfiles, getAdvisorProfile } from "@/data/advisor-profiles";
 import { localizeAdvisor } from "@/data/advisor-profiles-ko";
 import { alternatesFor, isLocale, locales, localizedHref } from "@/i18n/config";
@@ -96,8 +96,8 @@ export default async function AdvisorPage({ params }: AdvisorParams) {
   );
 
   const meeting = (
-    <div className="grid gap-8 lg:grid-cols-5">
-      <div className="lg:col-span-3">
+    <div className="max-w-3xl">
+      <div>
         <h2 className="text-2xl font-semibold tracking-tight text-navy">{page.request.title.replace("{name}", advisor.name)}</h2>
         <p className="mt-3 leading-relaxed text-muted">{page.request.description}</p>
         <ol className="mt-5 flex flex-wrap gap-x-3 gap-y-2 text-sm text-muted">
@@ -115,12 +115,10 @@ export default async function AdvisorPage({ params }: AdvisorParams) {
             lang={lang}
             dict={dict.advisoryRequest}
             areas={page.areas}
+            payments={getAdvisoryPaymentOptions()}
             advisor={{ name: advisor.name, area: advisor.areas[0] }}
           />
         </div>
-      </div>
-      <div className="lg:col-span-2">
-        <PaymentOptions advisorSlug={advisor.slug} dict={page.payment} />
       </div>
     </div>
   );

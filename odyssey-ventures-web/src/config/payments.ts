@@ -1,9 +1,9 @@
 /**
- * Payment buttons for 1:1 advisor meetings. Only non-members and the basic membership tier pay here;
- * higher tiers send the request form only.
+ * Prepayment for 1:1 advisor meetings. Non-members and Basic members pay when they send the request;
+ * Pro members send the request without paying.
  *
  * Each tier's link and price come from Vercel environment variables, so the operator can change them
- * without code (see docs/operations.md). A tier without a link shows "payment coming soon".
+ * without code (see docs/operations.md). Without a link, the request is still sent and payment is arranged by email.
  */
 export const paymentTiers = ["guest", "member"] as const;
 
@@ -37,11 +37,4 @@ export function getAdvisoryPaymentOptions(): PaymentOption[] {
     url: httpsUrl(env[tier].url?.trim()),
     price: env[tier].price?.trim() || undefined,
   }));
-}
-
-/** Stripe Payment Links carry the advisor in client_reference_id, so each payment shows whose meeting it is. */
-export function paymentHref(url: string, advisorSlug: string): string {
-  const link = new URL(url);
-  if (link.hostname.endsWith("stripe.com")) link.searchParams.set("client_reference_id", advisorSlug);
-  return link.toString();
 }

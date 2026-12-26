@@ -6,7 +6,7 @@ export const submissionKinds = {
   /** Academy lecture or webinar registration */
   registration: { sheet: "Registrations", required: ["name", "email", "programId"] },
   /** 1:1 Advisory request */
-  advisory: { sheet: "AdvisoryRequests", required: ["name", "email", "field", "request"] },
+  advisory: { sheet: "AdvisoryRequests", required: ["name", "email", "company", "field", "request", "week", "slots"] },
   /** Contact, Consulting, Accelerator and Membership inquiries */
   inquiry: { sheet: "Inquiries", required: ["name", "email", "message"] },
 } as const;

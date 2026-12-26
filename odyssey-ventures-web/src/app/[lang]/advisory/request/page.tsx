@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdvisoryRequestForm } from "@/components/advisory/AdvisoryRequestForm";
 import { Container } from "@/components/ui/Container";
+import { getAdvisoryPaymentOptions } from "@/config/payments";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { alternatesFor, isLocale, localizedHref, type LangParams } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -40,7 +41,7 @@ export default async function AdvisoryRequestPage({ params }: LangParams) {
           ))}
         </ol>
         <div className="mt-8">
-          <AdvisoryRequestForm lang={lang} dict={page} areas={dict.advisors.areas} />
+          <AdvisoryRequestForm lang={lang} dict={page} areas={dict.advisors.areas} payments={getAdvisoryPaymentOptions()} />
         </div>
       </Container>
     </section>
